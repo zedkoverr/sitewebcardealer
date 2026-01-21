@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Vehicle {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  brand         String
+  model         String
+  year          Int
+  price         Int
+  mileage       Int
+  fuel          String
+  transmission  String
+  power         Int
+  bodyType      String
+  color         String
+  availability  String
+  tags          String
+  imageUrls     String
+  description   String
+  createdAt     DateTime @default(now())
+}
+
+model Lead {
+  id         String   @id @default(cuid())
+  type       String
+  name       String
+  email      String
+  phone      String
+  message    String
+  vehicleId  String?
+  status     String   @default("nouveau")
+  createdAt  DateTime @default(now())
+}
+
+model OpeningHours {
+  id        String   @id @default(cuid())
+  day       String
+  opensAt   String
+  closesAt  String
+}
+
+model AdminUser {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+}
